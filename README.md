@@ -8,18 +8,23 @@ Dépôt regroupant les travaux pratiques du cours **Services Réseaux Avancés**
 |----|----|---------|--------|
 | 1 | Mise en place du protocole SSH | [tp-ssh](tp-ssh/) | Réalisé |
 | 2 | Configuration et utilisation de VNC et noVNC | [tp-vnc-novnc](tp-vnc-novnc/) | Réalisé |
+| 3 | Déploiement d'un serveur DHCP avec Kea | [tp-dhcp-kea](tp-dhcp-kea/) | Partiellement réalisé |
 
 > Cette liste est complétée au fil du semestre, à mesure que de nouveaux TP sont réalisés.
 
 ## Organisation du dépôt
 
-```
+```text
 services-reseaux-avances/
 ├── tp-ssh/
 │   ├── README.md    # Rapport du TP
 │   └── images/      # Captures d'écran
 ├── tp-vnc-novnc/
 │   ├── README.md
+│   └── images/
+├── tp-dhcp-kea/
+│   ├── README.md
+│   ├── .gitignore
 │   └── images/
 └── README.md        # Ce fichier
 ```
@@ -32,7 +37,7 @@ L'environnement de travail dépend du TP (machines virtuelles, systèmes, outils
 
 ## Auteure
 
-**Sokhna Aicha KA** – L3 GLSI-C, ESP/UCAD
+**Sokhna Aicha KA** – L3 GLSI-C, ESP/UCAD  
 GitHub : [@sokhnaaichaka](https://github.com/sokhnaaichaka)
 
 ## Professeur
