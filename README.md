@@ -8,7 +8,7 @@ Dépôt regroupant les travaux pratiques du cours **Services Réseaux Avancés**
 |----|----|---------|--------|
 | 1 | Mise en place du protocole SSH | [tp-ssh](tp-ssh/) | Réalisé |
 | 2 | Configuration et utilisation de VNC et noVNC | [tp-vnc-novnc](tp-vnc-novnc/) | Réalisé |
-| 3 | Déploiement d'un serveur DHCP avec Kea | [tp-dhcp-kea](tp-dhcp-kea/) | Partiellement réalisé |
+| 3 | Déploiement d'un serveur DHCP avec Kea | [tp-dhcp-kea](tp-dhcp-kea/) | Réalisé |
 
 > Cette liste est complétée au fil du semestre, à mesure que de nouveaux TP sont réalisés.
 
