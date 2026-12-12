@@ -1,31 +1,10 @@
-# Captures du TP DHCP Kea
+# Captures du TP DHCP avec Kea
 
-Les captures ci-dessous proviennent des manipulations réalisées sur les machines virtuelles de ce TP. Les captures contenant des identifiants de base de données ont été expurgées avant publication.
+Ce dossier contient les captures utiles au rapport Markdown. Les images sont rangées par ordre de présentation.
 
-| Fichier | Contenu |
-|---|---|
-| `01-interface-ecoute-enp0s8.png` | 01 interface ecoute enp0s8 |
-| `02-sous-reseau-192-168-10-0-24.png` | 02 sous reseau 192 168 10 0 24 |
-| `03-pool-dhcp.png` | 03 pool dhcp |
-| `04-passerelle-et-dns.png` | 04 passerelle et dns |
-| `05-nom-de-domaine-glsi-local.png` | 05 nom de domaine glsi local |
-| `06-adresse-fixe-serveur.png` | 06 adresse fixe serveur |
-| `07-kea-service-operationnel-memfile.png` | 07 kea service operationnel memfile |
-| `08-client-adaptateur-reseau-interne.png` | 08 client adaptateur reseau interne |
-| `09-client-adaptateur-nat.png` | 09 client adaptateur nat |
-| `10-reservation-mac-client-dhcp1.png` | 10 reservation mac client dhcp1 |
-| `11-client-ip-reservee-apres-reconnexion.png` | 11 client ip reservee apres reconnexion |
-| `12-bail-enregistre-dans-csv.png` | 12 bail enregistre dans csv |
-| `13-wireshark-dhcp-request-ack.png` | 13 wireshark dhcp request ack |
-| `14-mariadb-service-actif.png` | 14 mariadb service actif |
-| `15-creation-base-utilisateur-droits.png` | 15 creation base utilisateur droits |
-| `16-initialisation-schema-kea.png` | 16 initialisation schema kea |
-| `17-depot-officiel-isc-ajoute.png` | 17 depot officiel isc ajoute |
-| `18-simulation-migration-paquets-isc.png` | 18 simulation migration paquets isc |
-| `19-paquets-isc-kea-installes.png` | 19 paquets isc kea installes |
-| `20-chemin-hook-mysql.png` | 20 chemin hook mysql |
-| `21-exemple-configuration-backend-mysql-masque.png` | 21 exemple configuration backend mysql masque |
-| `22-rapport-compilation-kea-mysql-active.png` | 22 rapport compilation kea mysql active |
-| `23-rapport-version-mysql.png` | 23 rapport version mysql |
-| `24-hook-charge-backend-memfile-seul.png` | 24 hook charge backend memfile seul |
-| `25-echec-demarrage-service-apres-migration.png` | 25 echec demarrage service apres migration |
+- Les captures anciennes documentent l’environnement VirtualBox, le pool, les options DHCP, la migration ISC et l’initialisation MariaDB.
+- Les captures du 12 décembre 2026 documentent la résolution des blocages AppArmor, le backend MySQL actif, le bail SQL, l’agent REST, la réponse `lease4-get-all`, le cycle DORA complet et la réservation MAC.
+- Les captures de diagnostic intermédiaires qui ne prouvent pas l’état final ont été écartées.
+- Aucun mot de passe n’est reproduit dans les images retenues. La capture de la commande API masque la partie identifiant/mot de passe dans la ligne de commande.
+
+**Important :** le fichier de capture brut `Capture_DHCP_DORA.pcapng` a été enregistré dans la VM cliente, mais n’a pas été transféré au poste Windows au moment de la création de cette archive. La capture d’écran DORA est fournie ici comme preuve visuelle.
