@@ -8,7 +8,7 @@ Dépôt regroupant les travaux pratiques du cours **Services Réseaux Avancés**
 |----|----|---------|--------|
 | 1 | Mise en place du protocole SSH | [tp-ssh](tp-ssh/) | Réalisé |
 | 2 | Configuration et utilisation de VNC et noVNC | [tp-vnc-novnc](tp-vnc-novnc/) | Réalisé |
-| 3 | Déploiement d'un serveur DHCP avec Kea | [tp-dhcp-kea](tp-dhcp-kea/) | Réalisé |
+| 3 | Déploiement d'un serveur DHCP avec Kea | [tp_DHCP_Kea](tp_DHCP_Kea/) | Réalisé |
 
 > Cette liste est complétée au fil du semestre, à mesure que de nouveaux TP sont réalisés.
 
@@ -17,16 +17,16 @@ Dépôt regroupant les travaux pratiques du cours **Services Réseaux Avancés**
 ```text
 services-reseaux-avances/
 ├── tp-ssh/
-│   ├── README.md    # Rapport du TP
-│   └── images/      # Captures d'écran
+│   ├── README.md
+│   └── images/
 ├── tp-vnc-novnc/
 │   ├── README.md
 │   └── images/
-├── tp-dhcp-kea/
+├── tp_DHCP_Kea/
 │   ├── README.md
 │   ├── .gitignore
 │   └── images/
-└── README.md        # Ce fichier
+└── README.md
 ```
 
 Chaque TP a son propre dossier, avec un `README.md` qui sert de rapport (objectif, étapes, commandes, captures d'écran, problèmes rencontrés) et un dossier `images/` pour les captures.
