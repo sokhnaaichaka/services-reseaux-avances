@@ -9,6 +9,7 @@ Dépôt regroupant les travaux pratiques du cours **Services Réseaux Avancés**
 | 1 | Mise en place du protocole SSH | [tp-ssh](tp-ssh/) | Réalisé |
 | 2 | Configuration et utilisation de VNC et noVNC | [tp-vnc-novnc](tp-vnc-novnc/) | Réalisé |
 | 3 | Déploiement d'un serveur DHCP avec Kea | [tp_DHCP_Kea](tp_DHCP_Kea/) | Réalisé |
+| 4 | Mise en place d'un service DNS avec BIND9 | [tp-dns](tp-dns/) | Réalisé |
 
 > Cette liste est complétée au fil du semestre, à mesure que de nouveaux TP sont réalisés.
 
@@ -25,6 +26,9 @@ services-reseaux-avances/
 ├── tp_DHCP_Kea/
 │   ├── README.md
 │   ├── .gitignore
+│   └── images/
+├── tp-dns/
+│   ├── README.md
 │   └── images/
 └── README.md
 ```
