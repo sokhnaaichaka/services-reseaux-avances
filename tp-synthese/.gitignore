@@ -1,0 +1,8 @@
+# Captures réseau : elles contiennent l'échange de connexion (authentification)
+*.pcap
+*.pcapng
+# Fichiers de mots de passe : ne jamais les publier
+*.cred
+*.pass
+# Fichiers temporaires Python
+__pycache__/
