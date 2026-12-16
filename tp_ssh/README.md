@@ -209,7 +209,7 @@ sudo mariadb
 
 ```sql
 CREATE DATABASE tpdb;
-CREATE USER 'tpuser'@'localhost' IDENTIFIED BY 'MotDePasse123';
+CREATE USER 'tpuser'@'localhost' IDENTIFIED BY '*******';
 GRANT ALL ON tpdb.* TO 'tpuser'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
@@ -231,7 +231,7 @@ Aucun client SQL n’étant installé sur la machine cliente, la connexion a ét
 import pymysql
 
 c = pymysql.connect(host="127.0.0.1", port=3307,
-                    user="tpuser", password="MotDePasse123",
+                    user="tpuser", password="*******",
                     database="tpdb")
 cur = c.cursor()
 cur.execute("SHOW DATABASES")
