@@ -1,0 +1,20 @@
+# /etc/systemd/system/novnc.service — srv
+# Sert noVNC sur le port 6080 et relaie vers la session VNC :3 (5903),
+# comme au TP VNC/noVNC. Accès : http://bureau.glsi.lan:6080/vnc.html
+#
+# À ADAPTER si besoin : utilisateur (aisha), display VNC (:3 -> 5903),
+# chemin de noVNC (/opt/noVNC). La session VNC doit être lancée
+# (vncserver :3) pour que l'écran s'affiche.
+
+[Unit]
+Description=noVNC / websockify (SMARTTECH)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aisha
+ExecStart=/usr/bin/websockify --web /opt/noVNC 192.168.56.10:6080 localhost:5903
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

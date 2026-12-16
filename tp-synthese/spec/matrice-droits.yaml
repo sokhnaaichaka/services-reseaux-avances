@@ -1,0 +1,51 @@
+# =====================================================================
+# Matrice des droits SMARTTECH — SOURCE UNIQUE DE VÉRITÉ
+#
+# Lue par :
+#   - scripts/appliquer_matrice.py  (crée/met à jour comptes et dossiers)
+#   - tests/run-tests.sh            (génère un test par ligne de droits)
+#
+# Droits possibles : "lecture" ou "ecriture".
+# Absence de ligne = aucun accès (le test vérifie alors le REFUS).
+# Dans "droits", "@nom" désigne un groupe, "nom" un utilisateur.
+#
+# Aucun mot de passe ici : ils sont générés et stockés hors du dépôt.
+#
+# Démonstration : pour ajouter un utilisateur, copier un bloc
+# "- nom: ..." dans "utilisateurs", puis relancer :
+#   sudo ./scripts/appliquer_matrice.py     (sur srv)
+#   ./tests/run-tests.sh                    (sur cli-linux)
+# =====================================================================
+
+domaine: glsi.lan
+
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  - nom: bouki
+    groupes: [glsi]
+  - nom: toto
+    groupes: [glsi]
+  - nom: dg
+    groupes: [glsi, direction]
+
+partages:
+  - nom: projets
+    chemin: /srv/samba/projets
+    commentaire: Projets de l'equipe GLSI
+    chiffrement: facultatif
+    droits:
+      "@glsi": ecriture
+
+  - nom: direction
+    chemin: /srv/samba/direction
+    commentaire: Documents de la direction
+    chiffrement: obligatoire
+    droits:
+      "@direction": ecriture
+
+# [homes] : chaque utilisateur de la liste a un dossier personnel,
+# en écriture pour lui seul (vérifié aussi par les tests).
+homes: true

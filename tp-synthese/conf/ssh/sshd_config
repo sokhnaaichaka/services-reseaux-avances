@@ -1,0 +1,31 @@
+# sshd_config — srv, TP de synthèse SMARTTECH
+# Connexion par clé UNIQUEMENT.
+#
+# Attention : OpenSSH garde la PREMIÈRE valeur rencontrée pour chaque
+# option. Nos réglages sont donc placés AVANT la ligne Include, pour
+# qu'un fichier de /etc/ssh/sshd_config.d/ (ex. 50-cloud-init.conf avec
+# PasswordAuthentication yes) ne puisse pas les annuler.
+
+Port 22
+
+# --- Authentification -------------------------------------------------
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+AuthorizedKeysFile .ssh/authorized_keys
+MaxAuthTries 3
+LoginGraceTime 30
+
+# --- Divers -----------------------------------------------------------
+UsePAM yes
+X11Forwarding no
+# Les redirections de ports restent permises (tunnels des TP précédents).
+AllowTcpForwarding yes
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+Include /etc/ssh/sshd_config.d/*.conf

@@ -1,0 +1,75 @@
+Rapport de tests — TP de synthèse SMARTTECH
+Date : 15/12/2026 23:57:43   Machine : cli-linux
+
+=== 0. Prérequis sur cli-linux ===
+  [OK]     outils présents
+
+=== 1. DHCP (Kea) ===
+  [OK]     adresse 192.168.56.50 reçue par DHCP sur enp0s8
+  [OK]     serveur DNS reçu par DHCP
+  [OK]     domaine glsi.lan reçu par DHCP
+
+=== 2. DNS (serveur 192.168.56.10) ===
+  [OK]     A     srv.glsi.lan
+  [OK]     A     pc-win.glsi.lan
+  [OK]     A     cli-linux.glsi.lan
+  [OK]     PTR   192.168.56.10
+  [OK]     PTR   192.168.56.1
+  [OK]     PTR   192.168.56.50
+  [OK]     CNAME fichiers.glsi.lan
+  [OK]     CNAME bureau.glsi.lan
+  [OK]     résolution système de bureau.glsi.lan
+
+=== 3. SSH ===
+  [OK]     connexion par clé vers aisha@srv.glsi.lan
+  [OK]     authentification par mot de passe refusée par le serveur
+
+=== 4. Ports et écoute ===
+  [OK]     port 22/tcp (ssh) ouvert sur srv.glsi.lan
+  [OK]     port 53/tcp (dns) ouvert sur srv.glsi.lan
+  [OK]     port 445/tcp (smb) ouvert sur srv.glsi.lan
+  [OK]     RDP  : bureau.glsi.lan:3389 ouvert
+  [OK]     noVNC: bureau.glsi.lan:6080 ouvert
+  [OK]     noVNC: http://bureau.glsi.lan:6080/vnc.html répond
+  [OK]     port 139/tcp (NetBIOS) fermé
+  [OK]     Kea n'écoute que sur 192.168.56.10 (pas sur la carte en pont)
+  [OK]     Samba n'écoute que sur lo et le réseau hôte uniquement
+
+=== 5. Matrice des droits (tests générés depuis le YAML) ===
+  [OK]     bouki -> projets : écriture
+  [OK]     bouki -> direction : accès refusé
+  [OK]     toto -> projets : écriture
+  [OK]     toto -> direction : accès refusé
+  [OK]     dg -> projets : écriture
+  [OK]     dg -> direction : écriture
+  [OK]     bouki -> homes (son dossier) : écriture
+  [OK]     bouki -> homes (dossier de toto) : accès refusé
+  [OK]     toto -> homes (son dossier) : écriture
+  [OK]     toto -> homes (dossier de dg) : accès refusé
+  [OK]     dg -> homes (son dossier) : écriture
+  [OK]     dg -> homes (dossier de bouki) : accès refusé
+
+=== 6. Accès invité / anonyme ===
+  [OK]     liste des partages en anonyme
+  [OK]     partage projets en anonyme
+  [OK]     partage projets avec le compte guest
+  [OK]     partage direction en anonyme
+
+=== 7. Protocole et signature ===
+  [OK]     server min protocol = SMB3
+  [OK]     server signing obligatoire (mandatory)
+  [OK]     map to guest = Never
+  [OK]     connexion refusée en SMB2.1 (SMB3 minimum)
+
+=== 8. Chiffrement du partage direction ===
+  [OK]     AVANT (projets, non chiffré) : contenu lisible en clair dans la capture (5 occurrence(s))
+  [OK]     APRÈS (direction, même client) : contenu ABSENT en clair de la capture
+  [OK]     APRÈS : 20 trame(s) SMB3 chiffrée(s) (en-tête TRANSFORM 0xFD 'SMB'), imposées par le serveur
+
+=== 9. Partage Windows Direction monté sur cli-linux ===
+  [OK]     /mnt/direction-pcwin accessible
+  [OK]     monté depuis //pc-win.glsi.lan/Direction (par le nom)
+  [OK]     protocole SMB 3 utilisé
+
+=== Bilan ===
+  50 / 50 tests réussis, 0 échec(s).

@@ -1,0 +1,13 @@
+// named.conf.local — zones gérées par srv (serveur maître)
+
+// Zone directe : noms -> adresses
+zone "glsi.lan" {
+    type master;
+    file "/etc/bind/zones/db.glsi.lan";
+};
+
+// Zone inverse du réseau 192.168.56.0/24 : adresses -> noms
+zone "56.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.192.168.56";
+};

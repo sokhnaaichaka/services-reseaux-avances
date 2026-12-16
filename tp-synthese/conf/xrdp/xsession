@@ -1,0 +1,6 @@
+# ~/.xsession de aisha sur srv : session XFCE pour xrdp.
+# GNOME refuse une 2e session graphique du même utilisateur
+# ("A graphical session is already running!") ; XFCE avec son propre bus
+# D-Bus fonctionne à côté de la session VNC :3.
+# Prérequis : sudo apt install xorgxrdp dbus-x11
+dbus-launch --exit-with-session startxfce4

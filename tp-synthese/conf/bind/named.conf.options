@@ -1,0 +1,32 @@
+// named.conf.options — srv (BIND9), TP de synthèse SMARTTECH
+// BIND n'écoute que sur la boucle locale et sur la carte hôte uniquement.
+
+acl "reseau_smarttech" {
+    127.0.0.1;
+    192.168.56.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Écoute : jamais sur la carte en pont (enp0s3).
+    listen-on port 53 { 127.0.0.1; 192.168.56.10; };
+    listen-on-v6 { none; };
+
+    // Seul le réseau SMARTTECH peut interroger le serveur.
+    allow-query     { reseau_smarttech; };
+    allow-recursion { reseau_smarttech; };
+    recursion yes;
+
+    // Noms Internet : relayés vers des résolveurs publics.
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    forward only;
+
+    // Pas de serveur secondaire : aucun transfert de zone autorisé.
+    allow-transfer { none; };
+
+    dnssec-validation auto;
+
+    // Ne pas révéler la version de BIND.
+    version "non communiquee";
+};

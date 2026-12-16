@@ -1,0 +1,15 @@
+; Zone inverse 56.168.192.in-addr.arpa — SMARTTECH
+$TTL 3600
+@       IN  SOA srv.glsi.lan. admin.glsi.lan. (
+                2026121501  ; serial
+                3600        ; refresh
+                900         ; retry
+                604800      ; expire
+                3600 )      ; TTL négatif
+
+@       IN  NS      srv.glsi.lan.
+
+; Dernier octet -> nom complet (le point final est obligatoire)
+10      IN  PTR     srv.glsi.lan.
+1       IN  PTR     pc-win.glsi.lan.
+50      IN  PTR     cli-linux.glsi.lan.

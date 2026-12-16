@@ -1,0 +1,17 @@
+# /etc/netplan/60-hote-uniquement.yaml — cli-linux
+# enp0s8 (hôte uniquement) reçoit adresse, DNS et domaine de Kea.
+#
+# dhcp-identifier: mac -> le client s'identifie par son adresse MAC.
+# Important car cli-linux est un clone de srv : sans cela, l'identifiant
+# DHCP est calculé à partir de /etc/machine-id.
+#
+# Si cli-linux utilise NetworkManager (Ubuntu Desktop), ajouter
+# "renderer: NetworkManager" sous "network:".
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      dhcp4: true
+      dhcp-identifier: mac
+      dhcp4-overrides:
+        use-routes: false   # la route par défaut reste sur la NAT (enp0s3)
