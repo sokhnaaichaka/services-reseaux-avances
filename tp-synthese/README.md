@@ -218,7 +218,7 @@ Sur srv et cli-linux, après le TP, supprime aussi la règle sudo temporaire : `
 
 | Problème | Cause | Solution |
 |---|---|---|
-| `ping claude.ai` échoue, téléchargements bloqués | la VM tentait l'IPv6, non routé par la box | tests en IPv4 (`ping -4`, `curl -4`) ; IPv6 désactivé temporairement |
+| `ping` vers Internet échoue, téléchargements bloqués | la VM tentait l'IPv6, non routé par la box | tests en IPv4 (`ping -4`, `curl -4`) ; IPv6 désactivé temporairement |
 | `apt` bloqué (« verrou dpkg ») et connexion saturée | `unattended-upgrades` installait des centaines de mises à jour | arrêt propre du service et des minuteurs `apt-daily*` pendant le TP |
 | cli-linux et srv portaient le même nom et les mêmes clés SSH | cli-linux est un clone de srv | nouveau nom d'hôte, nouvel `/etc/machine-id`, nouvelles clés d'hôte (`ssh-keygen -A`) |
 | `install: groupe invalide : 'bind'` | BIND9 n'était pas installé sur srv | `apt install bind9` |
